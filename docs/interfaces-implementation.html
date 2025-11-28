@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تنفيذ الواجهات: التصميم والبرمجة</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif; margin: 32px; color: #1A1A1A; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 22px; margin-top: 24px; }
+    code, pre { background: #f5f7fb; padding: 12px; border-radius: 8px; display: block; direction: ltr; text-align: left; }
+    ul { line-height: 1.8; }
+    .section { margin: 18px 0; }
+    .muted { color: #555; }
+    .tag { display: inline-block; padding: 4px 8px; background: #0D47A1; color: #fff; border-radius: 999px; font-size: 12px; }
+  </style>
+  </head>
+<body>
+  <h1>تنفيذ الواجهات: التصميم والبرمجة</h1>
+  <div class="section">
+    <p class="muted">توثيق عملي يشرح التصميم، التنفيذ، والتدفق بينهما مع أمثلة Dart/Flutter.</p>
+  </div>
+
+  <h2>الهدف</h2>
+  <ul>
+    <li>توحيد العقود بين الطبقات لضمان قابلية الاستبدال والاختبار.</li>
+    <li>فصل المسؤوليات عبر واجهات واضحة لمرونة التطوير.</li>
+  </ul>
+
+  <h2>ما هي الواجهة</h2>
+  <ul>
+    <li>عقد يحدد التواقيع العامة دون تفاصيل التنفيذ.</li>
+    <li>في Dart تُعرّف عادة عبر <span class="tag">abstract class</span>.</li>
+  </ul>
+
+  <h2>لماذا الواجهات</h2>
+  <ul>
+    <li>قلب الاعتماد وتقليل التشابك.</li>
+    <li>تسهيل الاستبدال والاختبار.</li>
+    <li>تعدد التنفيذات خلف نفس العقد.</li>
+  </ul>
+
+  <h2>عملية التصميم</h2>
+  <ul>
+    <li>تحديد المسؤوليات.</li>
+    <li>تعريف العقود: مدخلات/مخرجات وأنواع.</li>
+    <li>إدارة الأخطاء وتوحيد الرسائل.</li>
+    <li>اختيار Future/Stream للتزامن والتدفق.</li>
+    <li>التوسع دون كسر العقود.</li>
+  </ul>
+
+  <h2>عملية البرمجة</h2>
+  <div class="section">
+    <div class="muted">واجهة المصادقة</div>
+    <pre><code>abstract class IAuthService {
+  User? get currentUser;
+  Stream&lt;User?&gt; get authStateChanges;
+  Future&lt;UserCredential?&gt; signInWithEmailAndPassword({required String email, required String password});
+  Future&lt;UserCredential?&gt; registerWithEmailAndPassword({required String email, required String password, required String name});
+  Future&lt;void&gt; signOut();
+  Future&lt;void&gt; resetPassword(String email);
+}
+</code></pre>
+    <div class="muted">تنفيذ Firebase</div>
+    <pre><code>class FirebaseAuthService implements IAuthService {
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  User? get currentUser =&gt; _auth.currentUser;
+  Stream&lt;User?&gt; get authStateChanges =&gt; _auth.authStateChanges();
+  Future&lt;UserCredential?&gt; signInWithEmailAndPassword({required String email, required String password}) async {
+    return await _auth.signInWithEmailAndPassword(email: email, password: password);
+  }
+  Future&lt;UserCredential?&gt; registerWithEmailAndPassword({required String email, required String password, required String name}) async {
+    final result = await _auth.createUserWithEmailAndPassword(email: email, password: password);
+    await result.user?.updateDisplayName(name);
+    return result;
+  }
+  Future&lt;void&gt; signOut() async { await _auth.signOut(); }
+  Future&lt;void&gt; resetPassword(String email) async { await _auth.sendPasswordResetEmail(email: email); }
+}
+</code></pre>
+    <div class="muted">الحقن عبر Provider</div>
+    <pre><code>MultiProvider(
+  providers: [
+    Provider&lt;IAuthService&gt;(create: (_) =&gt; FirebaseAuthService()),
+  ],
+  child: MaterialApp(...),
+)
+</code></pre>
+  </div>
+
+  <h2>مثال واجهة العقارات</h2>
+  <pre><code>abstract class IPropertyService {
+  Stream&lt;List&lt;Property&gt;&gt; getProperties();
+  Stream&lt;List&lt;Property&gt;&gt; getPropertiesByMode(PropertyMode mode);
+  Stream&lt;List&lt;Property&gt;&gt; getUserProperties(String userId);
+  Future&lt;Property?&gt; getProperty(String propertyId);
+  Future&lt;String&gt; addProperty(Property property, File? imageFile);
+  Future&lt;void&gt; updateProperty(Property property, File? imageFile);
+  Future&lt;void&gt; deleteProperty(String propertyId);
+  Stream&lt;List&lt;Property&gt;&gt; searchProperties(String query);
+}
+</code></pre>
+
+  <h2>التدفق بين التصميم والتنفيذ</h2>
+  <ul>
+    <li>المتطلبات → واجهة تجريدية → تنفيذ واقعي → حقن وربط → اختبار → مراقبة.</li>
+    <li>ثبات العقود يعزل واجهة المستخدم عن التفاصيل الداخلية.</li>
+  </ul>
+
+  <h2>مبادئ التصميم</h2>
+  <ul>
+    <li>SRP، ISP، DIP، LSP.</li>
+  </ul>
+
+  <h2>مراجع في المشروع</h2>
+  <ul>
+    <li><code>lib/main.dart:38-45</code> ربط الخدمات.</li>
+    <li><code>lib/main.dart:77-95</code> تدفق المصادقة إلى الواجهة.</li>
+    <li><code>lib/screens/home/home_screen.dart:121-179</code> استخدام StreamBuilder.</li>
+    <li><code>lib/models/Property.dart:1-107</code> نموذج بيانات العقار.</li>
+  </ul>
+
+</body>
+</html>

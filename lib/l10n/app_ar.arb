@@ -1,0 +1,103 @@
+{
+  "@@locale": "ar",
+  "appTitle": "ثملاوي",
+  "@appTitle": {
+    "description": "عنوان التطبيق"
+  },
+  "welcome": "مرحباً بك في ثملاوي",
+  "@welcome": {
+    "description": "رسالة الترحيب"
+  },
+  "searchForProperty": "ابحث عن العقار المثالي لك",
+  "@searchForProperty": {
+    "description": "نص البحث"
+  },
+  "properties": "عقار",
+  "@properties": {
+    "description": "العقارات"
+  },
+  "all": "الكل",
+  "@all": {
+    "description": "الكل"
+  },
+  "sale": "للبيع",
+  "@sale": {
+    "description": "للبيع"
+  },
+  "rent": "للإيجار",
+  "@rent": {
+    "description": "للإيجار"
+  },
+  "popular": "شائع",
+  "@popular": {
+    "description": "شائع"
+  },
+  "favorite": "مفضل",
+  "@favorite": {
+    "description": "مفضل"
+  },
+  "specialOffer": "عرض خاص محدود",
+  "@specialOffer": {
+    "description": "العرض الخاص"
+  },
+  "discountRent": "خصم 15% على الإيجار",
+  "@discountRent": {
+    "description": "خصم الإيجار"
+  },
+  "newProperties": "للعقارات الجديدة",
+  "@newProperties": {
+    "description": "العقارات الجديدة"
+  },
+  "home": "الرئيسية",
+  "@home": {
+    "description": "الرئيسية"
+  },
+  "search": "البحث",
+  "@search": {
+    "description": "البحث"
+  },
+  "favorites": "المفضلة",
+  "@favorites": {
+    "description": "المفضلة"
+  },
+  "profile": "الملف الشخصي",
+  "@profile": {
+    "description": "الملف الشخصي"
+  },
+  "language": "اللغة",
+  "@language": {
+    "description": "اللغة"
+  },
+  "theme": "المظهر",
+  "@theme": {
+    "description": "المظهر"
+  },
+  "lightTheme": "فاتح",
+  "@lightTheme": {
+    "description": "المظهر الفاتح"
+  },
+  "darkTheme": "داكن",
+  "@darkTheme": {
+    "description": "المظهر الداكن"
+  },
+  "egypt": "مصر",
+  "@egypt": {
+    "description": "مصر"
+  },
+  "kuwait": "الكويت",
+  "@kuwait": {
+    "description": "الكويت"
+  },
+  "saudiArabia": "السعودية",
+  "@saudiArabia": {
+    "description": "السعودية"
+  },
+  "uae": "الإمارات",
+  "@uae": {
+    "description": "الإمارات"
+  },
+  "globalProperties": "العقارات العالمية",
+  "@globalProperties": {
+    "description": "العقارات العالمية"
+  }
+}

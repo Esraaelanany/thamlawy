@@ -1,0 +1,103 @@
+{
+  "@@locale": "en",
+  "appTitle": "Thamlawey",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "welcome": "Welcome to Thamlawey",
+  "@welcome": {
+    "description": "Welcome message"
+  },
+  "searchForProperty": "Find your perfect property",
+  "@searchForProperty": {
+    "description": "Search text"
+  },
+  "properties": "property",
+  "@properties": {
+    "description": "Properties"
+  },
+  "all": "All",
+  "@all": {
+    "description": "All"
+  },
+  "sale": "For Sale",
+  "@sale": {
+    "description": "For Sale"
+  },
+  "rent": "For Rent",
+  "@rent": {
+    "description": "For Rent"
+  },
+  "popular": "Popular",
+  "@popular": {
+    "description": "Popular"
+  },
+  "favorite": "Favorite",
+  "@favorite": {
+    "description": "Favorite"
+  },
+  "specialOffer": "Limited Special Offer",
+  "@specialOffer": {
+    "description": "Special offer"
+  },
+  "discountRent": "15% Discount on Rent",
+  "@discountRent": {
+    "description": "Rent discount"
+  },
+  "newProperties": "For New Properties",
+  "@newProperties": {
+    "description": "New properties"
+  },
+  "home": "Home",
+  "@home": {
+    "description": "Home"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Search"
+  },
+  "favorites": "Favorites",
+  "@favorites": {
+    "description": "Favorites"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Profile"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Language"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Theme"
+  },
+  "lightTheme": "Light",
+  "@lightTheme": {
+    "description": "Light theme"
+  },
+  "darkTheme": "Dark",
+  "@darkTheme": {
+    "description": "Dark theme"
+  },
+  "egypt": "Egypt",
+  "@egypt": {
+    "description": "Egypt"
+  },
+  "kuwait": "Kuwait",
+  "@kuwait": {
+    "description": "Kuwait"
+  },
+  "saudiArabia": "Saudi Arabia",
+  "@saudiArabia": {
+    "description": "Saudi Arabia"
+  },
+  "uae": "UAE",
+  "@uae": {
+    "description": "UAE"
+  },
+  "globalProperties": "Global Properties",
+  "@globalProperties": {
+    "description": "Global Properties"
+  }
+}

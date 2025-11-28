@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "230307334110",
+    "project_id": "thamlawy",
+    "storage_bucket": "thamlawy.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230307334110:android:de42ab975b9180a9feff4f",
+        "android_client_info": {
+          "package_name": "com.example.thamlawey"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "230307334110-nfudivbohg45r6dc451aql5uovj38hud.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYWuU4O8u6-Odzc1chRxl3vdQK0DUgPbQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "230307334110-nfudivbohg45r6dc451aql5uovj38hud.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "230307334110-6go740pvigbg70urm6jjo4mr9v2hrsud.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.thamlawey"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
