@@ -16,28 +16,27 @@ class SplashContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: <Widget>[
-          Spacer(),
-          Text(
-            "ثملاوي العقارية",
-            style: TextStyle(
-              fontSize: getProportionateScreenWidth(36),
-              color: kPrimaryColor,
-              fontWeight: FontWeight.bold,
-            ),
+    return Column(
+      children: <Widget>[
+        Spacer(),
+        Text(
+          "ثملاوي العقارية",
+          style: TextStyle(
+            fontSize: getProportionateScreenWidth(36),
+            color: kPrimaryColor,
+            fontWeight: FontWeight.bold,
           ),
-          SizedBox(height: getProportionateScreenHeight(20)),
-          Text(
-            text!,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: getProportionateScreenWidth(16),
-              color: kTextColor,
-            ),
+        ),
+        SizedBox(height: getProportionateScreenHeight(20)),
+        Text(
+          text!,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: getProportionateScreenWidth(16),
+            color: kTextColor,
           ),
-          Spacer(flex: 2),
+        ),
+        Spacer(flex: 2),
           Container(
             height: getProportionateScreenHeight(300),
             width: getProportionateScreenWidth(300),
@@ -97,8 +96,8 @@ class SplashContent extends StatelessWidget {
                         ),
             ),
           ),
-        ],
-      ),
+        Spacer(),
+      ],
     );
   }
 }
