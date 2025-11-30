@@ -4,6 +4,7 @@ import 'package:thamlawey/l10n/app_localizations.dart';
 import '../../../../constants.dart';
 import '../../../../models/Product.dart';
 import '../../../../models/Property.dart' as PropertyModel;
+import '../../../../screens/details/details_screen.dart';
 import '../../../size_config.dart';
 import '../../home_screen.dart';
 import 'section_title.dart';
@@ -103,7 +104,16 @@ class _PopularPropertiesState extends State<PopularProperties> {
                           margin: EdgeInsets.only(right: getProportionateScreenWidth(10)),
                           child: PropertyCard(
                             property: _convertToPropertyModel(filteredProperties[index]),
-                            onTap: () {},
+                            onTap: () {
+                              // الانتقال إلى صفحة التفاصيل
+                              Navigator.pushNamed(
+                                context,
+                                DetailsScreen.routeName,
+                                arguments: PropertyDetailsArguments(
+                                  property: filteredProperties[index],
+                                ),
+                              );
+                            },
                           ),
                         );
                       },

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../models/Property.dart';
+import '../../models/Product.dart' as ProductModel;
 import '../../constants.dart';
-import '../../size_config.dart';
+import '../../components/default_button.dart';
+import '../order/order_screen.dart';
 
 class PropertyDetailsScreen extends StatelessWidget {
   static String routeName = "/property_details";
@@ -236,6 +238,25 @@ class PropertyDetailsScreen extends StatelessWidget {
                     ),
                   ),
                   
+                  SizedBox(height: 24),
+                  
+                  // زر طلب شراء العقار
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: DefaultButton(
+                      text: 'طلب شراء العقار',
+                      press: () {
+                        // تحويل Property إلى Property من Product.dart
+                        final productProperty = _convertToProductProperty(property);
+                        Navigator.pushNamed(
+                          context,
+                          OrderScreen.routeName,
+                          arguments: productProperty,
+                        );
+                      },
+                    ),
+                  ),
+                  
                   SizedBox(height: 32),
                 ],
               ),
@@ -243,6 +264,25 @@ class PropertyDetailsScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  // تحويل Property من Property.dart إلى Property من Product.dart
+  ProductModel.Property _convertToProductProperty(Property property) {
+    return ProductModel.Property(
+      id: int.tryParse(property.id) ?? 0,
+      images: property.imageUrl.isNotEmpty ? [property.imageUrl] : [],
+      title: property.title,
+      price: property.price,
+      description: property.description,
+      location: property.location,
+      propertyType: property.mode == PropertyMode.sale ? 'sale' : 'rent',
+      bedrooms: 0, // يمكن إضافة هذه القيم لاحقاً
+      bathrooms: 0,
+      area: 0.0,
+      rating: 0.0,
+      isFavourite: false,
+      isPopular: false,
     );
   }
 
