@@ -19,6 +19,7 @@ import 'package:thamlawey/screens/global_properties/global_properties_screen.dar
 import 'package:thamlawey/screens/test_firebase_screen.dart';
 import 'package:thamlawey/screens/upload_to_other_firebase_screen.dart';
 import 'package:thamlawey/screens/upload_property_images_screen.dart';
+import 'package:thamlawey/screens/order/order_screen.dart';
 
 // We use name route
 // All our routes will be available here
@@ -51,4 +52,6 @@ final Map<String, WidgetBuilder> routes = {
   '/upload-other-firebase': (context) => UploadToOtherFirebaseScreen(),
   // Upload property images
   UploadPropertyImagesScreen.routeName: (context) => UploadPropertyImagesScreen(),
+  // Order screen
+  OrderScreen.routeName: (context) => OrderScreen(),
 };

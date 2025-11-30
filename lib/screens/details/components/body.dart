@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../components/default_button.dart';
 import '../../../models/Product.dart';
 import '../../../size_config.dart';
+import '../../../screens/order/order_screen.dart';
 import 'color_dots.dart';
 import 'product_description.dart';
 import 'top_rounded_container.dart';
@@ -41,8 +42,14 @@ class Body extends StatelessWidget {
                           top: getProportionateScreenWidth(15),
                         ),
                         child: DefaultButton(
-                          text: "حجز العقار",
-                          press: () {},
+                          text: "طلب شراء العقار",
+                          press: () {
+                            Navigator.pushNamed(
+                              context,
+                              OrderScreen.routeName,
+                              arguments: property,
+                            );
+                          },
                         ),
                       ),
                     ),
