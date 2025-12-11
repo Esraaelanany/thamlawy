@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:thamlawey/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
 import '../../../../models/Product.dart';
 import '../../../../models/Property.dart' as PropertyModel;
 import '../../../../screens/details/details_screen.dart';
+import '../../../../services/favorite_service.dart';
+import '../../../../services/auth_service.dart';
 import '../../../size_config.dart';
 import '../../home_screen.dart';
 import 'section_title.dart';
@@ -21,8 +24,60 @@ class PopularProperties extends StatefulWidget {
   _PopularPropertiesState createState() => _PopularPropertiesState();
 }
 
-class _PopularPropertiesState extends State<PopularProperties> {
+class _PopularPropertiesState extends State<PopularProperties> with WidgetsBindingObserver {
   String selectedFilter = 'all';
+  Set<int> _favoriteIds = {};
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _loadFavorites();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // إعادة تحميل المفضلة عند العودة للتطبيق
+      _loadFavorites();
+    }
+  }
+
+  Future<void> _loadFavorites() async {
+    final favoriteService = Provider.of<FavoriteService>(context, listen: false);
+    final authService = Provider.of<AuthService>(context, listen: false);
+    final user = authService.currentUser;
+
+    try {
+      if (user != null) {
+        // للمستخدمين المسجلين - جلب من Firebase
+        final favoritesStream = favoriteService.getFavoritesFirebase(user.uid);
+        favoritesStream.listen((favorites) {
+          if (mounted) {
+            setState(() {
+              _favoriteIds = favorites.map((fav) => fav['propertyId'] as int).toSet();
+            });
+          }
+        });
+      } else {
+        // للمستخدمين غير المسجلين - جلب من Local Storage
+        final favorites = await favoriteService.getFavoriteIds();
+        if (mounted) {
+          setState(() {
+            _favoriteIds = favorites.toSet();
+          });
+        }
+      }
+    } catch (e) {
+      print('خطأ في تحميل المفضلة: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +86,28 @@ class _PopularPropertiesState extends State<PopularProperties> {
     // فلترة العقارات حسب البحث والفلتر
     List<Property> filteredProperties = demoProperties.where((property) {
       // فلترة حسب الفلتر المختار
-      if (!_shouldShowProperty(property)) {
+      bool shouldShow = false;
+      switch (selectedFilter) {
+        case 'sale':
+          shouldShow = property.propertyType == 'sale';
+          break;
+        case 'rent':
+          shouldShow = property.propertyType == 'rent';
+          break;
+        case 'popular':
+          shouldShow = property.isPopular;
+          break;
+        case 'favorite':
+          // التحقق من المفضلة من الخدمة
+          shouldShow = _favoriteIds.contains(property.id);
+          break;
+        case 'all':
+        default:
+          shouldShow = true;
+          break;
+      }
+      
+      if (!shouldShow) {
         return false;
       }
       
@@ -104,15 +180,17 @@ class _PopularPropertiesState extends State<PopularProperties> {
                           margin: EdgeInsets.only(right: getProportionateScreenWidth(10)),
                           child: PropertyCard(
                             property: _convertToPropertyModel(filteredProperties[index]),
-                            onTap: () {
+                            onTap: () async {
                               // الانتقال إلى صفحة التفاصيل
-                              Navigator.pushNamed(
+                              await Navigator.pushNamed(
                                 context,
                                 DetailsScreen.routeName,
                                 arguments: PropertyDetailsArguments(
                                   property: filteredProperties[index],
                                 ),
                               );
+                              // إعادة تحميل المفضلة بعد العودة من صفحة التفاصيل
+                              _loadFavorites();
                             },
                           ),
                         );
@@ -163,21 +241,6 @@ class _PopularPropertiesState extends State<PopularProperties> {
     );
   }
 
-  bool _shouldShowProperty(Property property) {
-    switch (selectedFilter) {
-      case 'sale':
-        return property.propertyType == 'sale';
-      case 'rent':
-        return property.propertyType == 'rent';
-      case 'popular':
-        return property.isPopular;
-      case 'favorite':
-        return property.isFavourite;
-      case 'all':
-      default:
-        return true;
-    }
-  }
 
   PropertyModel.Property _convertToPropertyModel(Property productProperty) {
     return PropertyModel.Property(

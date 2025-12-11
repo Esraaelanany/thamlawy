@@ -6,10 +6,11 @@ import 'package:thamlawey/firebase_options.dart';
 import 'package:thamlawey/routes.dart';
 import 'package:thamlawey/screens/splash/splash_screen.dart';
 import 'package:thamlawey/screens/auth/login_screen.dart';
-import 'package:thamlawey/screens/home/home_screen.dart';
+import 'package:thamlawey/screens/home/home/home_screen.dart';
 import 'package:thamlawey/services/auth_service.dart';
 import 'package:thamlawey/services/property_service.dart';
 import 'package:thamlawey/services/order_service.dart';
+import 'package:thamlawey/services/favorite_service.dart';
 import 'package:thamlawey/services/locale_service.dart';
 import 'package:thamlawey/theme.dart';
 import 'package:thamlawey/screens/size_config.dart';
@@ -43,6 +44,7 @@ class MyApp extends StatelessWidget {
           Provider(create: (_) => AuthService()),
           Provider(create: (_) => PropertyService()),
           Provider(create: (_) => OrderService()),
+          Provider(create: (_) => FavoriteService()),
         ],
         child: Consumer<LocaleService>(
           builder: (context, localeService, child) {

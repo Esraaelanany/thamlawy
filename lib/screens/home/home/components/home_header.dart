@@ -4,6 +4,7 @@ import 'package:thamlawey/l10n/app_localizations.dart';
 import '../../../cartscreen/cart_screen.dart';
 import '../../../../constants.dart';
 import '../../../../models/Product.dart';
+import '../../../../models/Cart.dart';
 import '../../../size_config.dart';
 import 'icon_btn_with_counter.dart';
 import 'search_field.dart';
@@ -68,7 +69,8 @@ class _HomeHeaderState extends State<HomeHeader> {
               ),
               SizedBox(width: 10),
               IconBtnWithCounter(
-                svgSrc: "assets/icons/Heart Icon.svg",
+                svgSrc: "assets/icons/Cart Icon.svg",
+                numOfitem: demoCarts.length,
                 press: () => Navigator.pushNamed(context, CartScreen.routeName),
               ),
               SizedBox(width: 10),

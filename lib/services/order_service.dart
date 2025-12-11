@@ -99,5 +99,49 @@ class OrderService {
       throw 'حدث خطأ في حذف الطلب: $e';
     }
   }
+
+  // إنشاء طلب مع معلومات الدفع
+  Future<String> createOrderWithPayment({
+    required String userId,
+    required Property property,
+    required String customerName,
+    required String customerPhone,
+    required String customerEmail,
+    required String customerAddress,
+    String? notes,
+    required String paymentMethod,
+    Map<String, String>? paymentDetails,
+  }) async {
+    try {
+      final orderData = {
+        'userId': userId,
+        'propertyId': property.id.toString(),
+        'propertyTitle': property.title,
+        'propertyPrice': property.price,
+        'propertyLocation': property.location,
+        'propertyImage': property.images.isNotEmpty ? property.images[0] : '',
+        'customerName': customerName,
+        'customerPhone': customerPhone,
+        'customerEmail': customerEmail,
+        'customerAddress': customerAddress,
+        'notes': notes ?? '',
+        'paymentMethod': paymentMethod, // card, wallet, bank, cash
+        'paymentStatus': 'completed', // completed, pending, failed
+        'paymentDetails': paymentDetails ?? {},
+        'status': 'pending', // pending, confirmed, cancelled
+        'createdAt': FieldValue.serverTimestamp(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      };
+
+      DocumentReference docRef = await _firestore
+          .collection('orders')
+          .add(orderData);
+
+      return docRef.id;
+    } catch (e) {
+      throw 'حدث خطأ في إنشاء الطلب: $e';
+    }
+  }
 }
+
 

@@ -20,6 +20,9 @@ import 'package:thamlawey/screens/test_firebase_screen.dart';
 import 'package:thamlawey/screens/upload_to_other_firebase_screen.dart';
 import 'package:thamlawey/screens/upload_property_images_screen.dart';
 import 'package:thamlawey/screens/order/order_screen.dart';
+import 'package:thamlawey/screens/payment/payment_screen.dart';
+import 'package:thamlawey/screens/favorites/favorites_screen.dart';
+import 'package:thamlawey/screens/chat/chat_screen.dart';
 
 // We use name route
 // All our routes will be available here
@@ -54,4 +57,10 @@ final Map<String, WidgetBuilder> routes = {
   UploadPropertyImagesScreen.routeName: (context) => UploadPropertyImagesScreen(),
   // Order screen
   OrderScreen.routeName: (context) => OrderScreen(),
+  // Payment screen
+  PaymentScreen.routeName: (context) => PaymentScreen(),
+  // Favorites screen
+  FavoritesScreen.routeName: (context) => FavoritesScreen(),
+  // Chat screen
+  ChatScreen.routeName: (context) => ChatScreen(),
 };

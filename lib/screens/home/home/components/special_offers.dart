@@ -67,15 +67,18 @@ class SpecialOfferCard extends StatelessWidget {
       child: GestureDetector(
         onTap: press,
         child: SizedBox(
-          width: getProportionateScreenWidth(242),
-          height: getProportionateScreenWidth(100),
+          width: getProportionateScreenWidth(280),
+          height: getProportionateScreenHeight(120),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
             child: Stack(
               children: [
                 CachedNetworkImage(
                   imageUrl: image,
+                  width: double.infinity,
+                  height: double.infinity,
                   fit: BoxFit.cover,
+                  alignment: Alignment.center,
                   placeholder: (context, url) => Container(
                     color: Colors.grey[300],
                     child: Center(child: CircularProgressIndicator()),

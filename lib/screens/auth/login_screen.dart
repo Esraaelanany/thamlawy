@@ -6,7 +6,7 @@ import '../../components/socal_card.dart';
 import '../../components/no_account_text.dart';
 import '../../constants.dart';
 import '../../screens/size_config.dart';
-import '../home/home_screen.dart';
+import '../home/home/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   static String routeName = "/login";

@@ -5,8 +5,7 @@ import '../../components/form_error.dart';
 import '../../components/socal_card.dart';
 import '../../constants.dart';
 import '../../screens/size_config.dart';
-import 'login_screen.dart';
-import '../home/home_screen.dart';
+import '../home/home/home_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
   static String routeName = "/sign_up";

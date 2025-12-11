@@ -8,7 +8,7 @@ import '../components/splash_content.dart';
 import '../../../components/default_button.dart';
 import '../../../services/auth_service.dart';
 import '../../../screens/auth/login_screen.dart';
-import '../../../screens/home/home_screen.dart';
+import '../../../screens/home/home/home_screen.dart';
 import '../../../models/Product.dart';
 
 class Body extends StatefulWidget {

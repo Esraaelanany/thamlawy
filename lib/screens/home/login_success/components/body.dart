@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../components/default_button.dart';
 import '../../../../size_config.dart';
-import '../../home/home_screen.dart';
+import '../../../home/home/home_screen.dart';
 
 class Body extends StatelessWidget {
   @override

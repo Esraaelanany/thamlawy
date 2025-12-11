@@ -21,9 +21,10 @@ import 'package:flutter/material.dart'
 import "package:flutter_svg/flutter_svg.dart";
 
 import '../constants.dart';
-import '../enums.dart';
 import '../screens/home/home/home_screen.dart';
 import '../screens/home/profile/profile_screen.dart';
+import '../screens/favorites/favorites_screen.dart';
+import '../screens/chat/chat_screen.dart';
 import '../screens/home/splash/components/enums.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
@@ -69,12 +70,24 @@ class CustomBottomNavBar extends StatelessWidget {
                     Navigator.pushNamed(context, HomeScreen.routeName),
               ),
               IconButton(
-                icon: SvgPicture.asset("assets/icons/Heart Icon.svg"),
-                onPressed: () {},
+                icon: SvgPicture.asset(
+                  "assets/icons/Heart Icon.svg",
+                  color: MenuState.favourite == selectedMenu
+                      ? kPrimaryColor
+                      : inActiveIconColor,
+                ),
+                onPressed: () =>
+                    Navigator.pushNamed(context, FavoritesScreen.routeName),
               ),
               IconButton(
-                icon: SvgPicture.asset("assets/icons/Chat bubble Icon.svg"),
-                onPressed: () {},
+                icon: SvgPicture.asset(
+                  "assets/icons/Chat bubble Icon.svg",
+                  color: MenuState.message == selectedMenu
+                      ? kPrimaryColor
+                      : inActiveIconColor,
+                ),
+                onPressed: () =>
+                    Navigator.pushNamed(context, ChatScreen.routeName),
               ),
               IconButton(
                 icon: SvgPicture.asset(

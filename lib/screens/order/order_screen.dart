@@ -6,7 +6,7 @@ import '../../constants.dart';
 import '../../size_config.dart';
 import '../../components/default_button.dart';
 import '../../services/auth_service.dart';
-import '../../services/order_service.dart';
+import '../payment/payment_screen.dart';
 
 class OrderScreen extends StatefulWidget {
   static String routeName = "/order";
@@ -75,66 +75,35 @@ class _OrderScreenState extends State<OrderScreen> {
       return;
     }
 
-    setState(() {
-      _isLoading = true;
-    });
+    final authService = Provider.of<AuthService>(context, listen: false);
+    final user = authService.currentUser;
 
-    try {
-      final authService = Provider.of<AuthService>(context, listen: false);
-      final user = authService.currentUser;
-
-      if (user == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('يجب تسجيل الدخول أولاً'),
-            backgroundColor: Colors.red,
-          ),
-        );
-        Navigator.pushReplacementNamed(context, '/login');
-        return;
-      }
-
-      final orderService = Provider.of<OrderService>(context, listen: false);
-      
-      await orderService.createOrder(
-        userId: user.uid,
-        property: property,
-        customerName: _nameController.text.trim(),
-        customerPhone: _phoneController.text.trim(),
-        customerEmail: _emailController.text.trim(),
-        customerAddress: _addressController.text.trim(),
-        notes: _notesController.text.trim(),
-      );
-
-      // عرض رسالة نجاح
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text('تم إرسال الطلب بنجاح!'),
-          content: Text('شكراً لك! تم إرسال طلبك بنجاح. سنتواصل معك قريباً.'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop(); // إغلاق الـ Dialog
-                Navigator.of(context).pop(); // العودة للشاشة السابقة
-              },
-              child: Text('حسناً'),
-            ),
-          ],
-        ),
-      );
-    } catch (e) {
+    if (user == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('حدث خطأ أثناء إرسال الطلب: $e'),
+          content: Text('يجب تسجيل الدخول أولاً'),
           backgroundColor: Colors.red,
         ),
       );
-    } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      Navigator.pushReplacementNamed(context, '/login');
+      return;
     }
+
+    // الانتقال إلى صفحة الدفع مع بيانات الطلب
+    Navigator.pushNamed(
+      context,
+      PaymentScreen.routeName,
+      arguments: {
+        'property': property,
+        'orderData': {
+          'customerName': _nameController.text.trim(),
+          'customerPhone': _phoneController.text.trim(),
+          'customerEmail': _emailController.text.trim(),
+          'customerAddress': _addressController.text.trim(),
+          'notes': _notesController.text.trim(),
+        },
+      },
+    );
   }
 
   @override
@@ -403,4 +372,5 @@ class _OrderScreenState extends State<OrderScreen> {
     return price.toStringAsFixed(0);
   }
 }
+
 

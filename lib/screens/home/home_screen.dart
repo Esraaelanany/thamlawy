@@ -304,16 +304,17 @@ class PropertyCard extends StatelessWidget {
               borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
               child: CachedNetworkImage(
                 imageUrl: property.imageUrl,
-                height: 200,
+                height: 180,
                 width: double.infinity,
                 fit: BoxFit.cover,
+                alignment: Alignment.center,
                 placeholder: (context, url) => Container(
-                  height: 200,
+                  height: 180,
                   color: Colors.grey[300],
                   child: Center(child: CircularProgressIndicator()),
                 ),
                 errorWidget: (context, url, error) => Container(
-                  height: 200,
+                  height: 180,
                   color: Colors.grey[300],
                   child: Icon(Icons.error, size: 50),
                 ),

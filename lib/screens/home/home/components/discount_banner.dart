@@ -17,7 +17,7 @@ class DiscountBanner extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.symmetric(horizontal: getProportionateScreenWidth(20)),
-      height: getProportionateScreenHeight(120),
+      height: getProportionateScreenHeight(140),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
@@ -34,10 +34,11 @@ class DiscountBanner extends StatelessWidget {
           children: [
             // صورة الخلفية
             CachedNetworkImage(
-              imageUrl: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=200&fit=crop",
+              imageUrl: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=400&fit=crop",
               width: double.infinity,
               height: double.infinity,
               fit: BoxFit.cover,
+              alignment: Alignment.center,
               placeholder: (context, url) => Container(
                 color: kPrimaryColor,
                 child: Center(child: CircularProgressIndicator(color: Colors.white)),
